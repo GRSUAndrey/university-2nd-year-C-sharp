@@ -1,0 +1,83 @@
+{
+  "Name": "City Taxi Fleet",
+  "Vehicles": [
+    {
+      "Type": "Sedan",
+      "Id": "CAR-001",
+      "Brand": "Toyota",
+      "Model": "Camry",
+      "ManufactureYear": 2021,
+      "MaxSpeedKmh": 210,
+      "FuelConsumptionLitersPer100Km": 7.1,
+      "MarketValue": 23500,
+      "PassengerCapacity": 4,
+      "DoorCount": 4,
+      "HasComfortPackage": true
+    },
+    {
+      "Type": "Sedan",
+      "Id": "CAR-002",
+      "Brand": "Hyundai",
+      "Model": "Accent",
+      "ManufactureYear": 2019,
+      "MaxSpeedKmh": 190,
+      "FuelConsumptionLitersPer100Km": 6.5,
+      "MarketValue": 14000,
+      "PassengerCapacity": 4,
+      "DoorCount": 4,
+      "HasComfortPackage": false
+    },
+    {
+      "Type": "Hatchback",
+      "Id": "CAR-003",
+      "Brand": "Kia",
+      "Model": "Rio",
+      "ManufactureYear": 2020,
+      "MaxSpeedKmh": 185,
+      "FuelConsumptionLitersPer100Km": 6.2,
+      "MarketValue": 12000,
+      "PassengerCapacity": 4,
+      "DoorCount": 5,
+      "RearSeatsFoldable": true
+    },
+    {
+      "Type": "Hatchback",
+      "Id": "CAR-004",
+      "Brand": "Skoda",
+      "Model": "Octavia",
+      "ManufactureYear": 2022,
+      "MaxSpeedKmh": 220,
+      "FuelConsumptionLitersPer100Km": 6.8,
+      "MarketValue": 18000,
+      "PassengerCapacity": 4,
+      "DoorCount": 5,
+      "RearSeatsFoldable": true
+    },
+    {
+      "Type": "SUV",
+      "Id": "CAR-005",
+      "Brand": "Toyota",
+      "Model": "RAV4",
+      "ManufactureYear": 2021,
+      "MaxSpeedKmh": 200,
+      "FuelConsumptionLitersPer100Km": 8.1,
+      "MarketValue": 28500,
+      "PassengerCapacity": 5,
+      "DoorCount": 5,
+      "HasAllWheelDrive": true
+    },
+    {
+      "Type": "SUV",
+      "Id": "CAR-006",
+      "Brand": "Hyundai",
+      "Model": "Tucson",
+      "ManufactureYear": 2020,
+      "MaxSpeedKmh": 195,
+      "FuelConsumptionLitersPer100Km": 8.4,
+      "MarketValue": 26000,
+      "PassengerCapacity": 5,
+      "DoorCount": 5,
+      "HasAllWheelDrive": false
+    }
+  ]
+}
