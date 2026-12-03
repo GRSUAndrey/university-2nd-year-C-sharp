@@ -1,0 +1,8 @@
+Lab6.sln
+Lab6.Domain/       Бизнес-сущности, правила, DAO-контракты
+Lab6.DataAccess/   JSON-хранилище и DAO-реализации
+Lab6.Services/    HospitalService — фасад сценариев приложения
+Lab6.Presentation/ WinForms GUI
+Lab6.Tests/        xUnit тесты
+README_RU.md
+GIT_COMMANDS.txt

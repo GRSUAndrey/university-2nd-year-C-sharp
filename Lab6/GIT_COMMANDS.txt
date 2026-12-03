@@ -1,0 +1,11 @@
+# Выполнить из корня репозитория после распаковки файлов лабораторной работы 6.
+
+git status
+git add .
+git commit -m "Add Lab6 hospital multi-layer application"
+git push
+
+# Если это новый локальный репозиторий без настроенного origin:
+# git remote add origin https://github.com/<YOUR-ACCOUNT>/<YOUR-REPOSITORY>.git
+# git branch -M main
+# git push -u origin main
