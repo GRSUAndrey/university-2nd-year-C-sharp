@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lab6.Domain\Lab6.Domain.csproj" />
+    <ProjectReference Include="..\Lab6.DataAccess\Lab6.DataAccess.csproj" />
+    <ProjectReference Include="..\Lab6.Services\Lab6.Services.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]est[Rr]esults/
+
+## Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.cache
+
+## User-specific files
+*.sln.docstates
+*.tmp
