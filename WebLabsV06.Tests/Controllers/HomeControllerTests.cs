@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Linq;
 using WebLabsV06.Controllers;
 
 namespace WebLabsV06.Tests.Controllers;
@@ -43,7 +44,7 @@ public class HomeControllerTests
         // Act
         controller.Index(selectedItem: null);
         var selectList = Assert.IsType<SelectList>(controller.ViewData["Lst"]);
-        var items = selectList.Items.ToArray();
+        var items = selectList.Items.Cast<SelectListItem>().ToArray();
 
         // Assert: SelectList exposes rendered SelectListItem objects.
         Assert.Equal("ListItemValue", selectList.DataValueField);
