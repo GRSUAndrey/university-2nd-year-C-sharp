@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Xunit;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using WebLabsV06.Controllers;
-using WebLabsV06.Models;
 
 namespace WebLabsV06.Tests.Controllers;
 
@@ -15,7 +14,7 @@ public class HomeControllerTests
         var controller = new HomeController();
 
         // Act
-        var result = controller.Index();
+        var result = controller.Index(selectedItem: null);
 
         // Assert
         Assert.IsType<ViewResult>(result);
@@ -28,7 +27,7 @@ public class HomeControllerTests
         var controller = new HomeController();
 
         // Act
-        controller.Index();
+        controller.Index(selectedItem: null);
 
         // Assert
         Assert.Equal("Главная страница", controller.ViewData["Title"]);
@@ -42,29 +41,29 @@ public class HomeControllerTests
         var controller = new HomeController();
 
         // Act
-        controller.Index();
+        controller.Index(selectedItem: null);
         var selectList = Assert.IsType<SelectList>(controller.ViewData["Lst"]);
-        var items = selectList.Items.Cast<ListDemo>().ToArray();
+        var items = selectList.Items.ToArray();
 
-        // Assert
+        // Assert: SelectList exposes rendered SelectListItem objects.
         Assert.Equal("ListItemValue", selectList.DataValueField);
         Assert.Equal("ListItemText", selectList.DataTextField);
         Assert.Collection(
             items,
             item =>
             {
-                Assert.Equal(1, item.ListItemValue);
-                Assert.Equal("Item 1", item.ListItemText);
+                Assert.Equal("1", item.Value);
+                Assert.Equal("Item 1", item.Text);
             },
             item =>
             {
-                Assert.Equal(2, item.ListItemValue);
-                Assert.Equal("Item 2", item.ListItemText);
+                Assert.Equal("2", item.Value);
+                Assert.Equal("Item 2", item.Text);
             },
             item =>
             {
-                Assert.Equal(3, item.ListItemValue);
-                Assert.Equal("Item 3", item.ListItemText);
+                Assert.Equal("3", item.Value);
+                Assert.Equal("Item 3", item.Text);
             });
     }
 
