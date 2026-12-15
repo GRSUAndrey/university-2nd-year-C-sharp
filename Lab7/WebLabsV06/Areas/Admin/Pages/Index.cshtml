@@ -1,0 +1,19 @@
+@page "/Admin"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "admin")]
+@{
+    ViewData["Title"] = "Администрирование";
+}
+
+<section class="page-heading">
+    <div class="eyebrow">Area: Admin</div>
+    <h1>Администрирование</h1>
+    <p class="lead-text">Страница доступна только пользователям с ролью <strong>admin</strong>. Для остальных пользователей приложение перенаправляет на страницу входа.</p>
+</section>
+
+<section class="content-card empty-state">
+    <div class="empty-state-icon" aria-hidden="true">⚙</div>
+    <h2>Раздел администрирования</h2>
+    <p>Доступ к этой странице проверяется через ASP.NET Core Identity и роль admin. Для проверки войдите как admin@mail.ru с паролем 123456.</p>
+    <a class="action-link primary-link" asp-area="" asp-controller="Home" asp-action="Index">На главную</a>
+</section>

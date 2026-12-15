@@ -1,0 +1,40 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<section class="page-heading">
+    <div class="eyebrow">ASP.NET Core Identity</div>
+    <h1>Войти</h1>
+    <p class="lead-text">Войдите под зарегистрированной учётной записью.</p>
+</section>
+
+<section class="content-card auth-card">
+    <form method="post" action="/Identity/Account/Login" class="auth-form" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+
+        <div class="auth-field">
+            <label asp-for="Input.Email">Электронная почта</label>
+            <input asp-for="Input.Email" type="email" class="auth-input" autocomplete="username" />
+            <span asp-validation-for="Input.Email" class="field-error"></span>
+        </div>
+
+        <div class="auth-field">
+            <label asp-for="Input.Password">Пароль</label>
+            <input asp-for="Input.Password" type="password" class="auth-input" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="field-error"></span>
+        </div>
+
+        <div class="auth-checkbox">
+            <input asp-for="Input.RememberMe" />
+            <label asp-for="Input.RememberMe">Запомнить меня</label>
+        </div>
+
+        <button type="submit" class="submit-button auth-submit">Войти</button>
+    </form>
+    <p class="auth-footer">Нет учётной записи? <a href="/Identity/Account/Register">Зарегистрироваться</a></p>
+    <p class="auth-hint">Учебная учётная запись: user@mail.ru, пароль: 123456.</p>
+</section>

@@ -1,0 +1,43 @@
+@using Microsoft.AspNetCore.Identity
+@using WebLabsV06.DAL.Entities
+@inject SignInManager<ApplicationUser> SignInManager
+
+<div class="user-panel-content">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        @await Component.InvokeAsync("Cart")
+
+        <div class="user-dropdown">
+            <button class="user-menu-button" id="userMenuButton" type="button"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="userMenu">
+                <img src="~/images/avatar.svg" width="34" height="34" alt="Аватар пользователя" class="avatar" />
+                <span>@User.Identity?.Name</span>
+                <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="dropdown-menu" id="userMenu" hidden>
+                <div class="dropdown-user">
+                    <img src="~/images/avatar.svg" width="42" height="42" alt="Аватар пользователя" class="avatar" />
+                    <span>@User.Identity?.Name</span>
+                </div>
+                @if (User.IsInRole("admin"))
+                {
+                    <div class="dropdown-user role-label">Роль: admin</div>
+                }
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
+                <form asp-area="Identity" asp-page="/Account/Logout"
+                      asp-route-returnUrl="@ViewContext.HttpContext.Request.Path" method="post">
+                    <button type="submit" class="dropdown-item dropdown-button">Выйти</button>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="user-auth-links">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Войти</a>
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Зарегистрироваться</a>
+        </div>
+    }
+</div>

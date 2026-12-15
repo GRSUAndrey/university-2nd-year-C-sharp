@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Каталог";
+}
+
+<section class="page-heading">
+    <div class="eyebrow">WebLabsV06 · Product</div>
+    <h1>Каталог</h1>
+    <p class="lead-text">Демонстрационная страница каталога. Переход доступен из главного меню по адресу <code>/Product</code>.</p>
+</section>
+
+<section class="catalog-grid" aria-label="Товары каталога">
+    <article class="content-card product-card">
+        <div class="product-icon" aria-hidden="true">▦</div>
+        <div class="eyebrow">Демонстрационный товар</div>
+        <h2>Товар 1</h2>
+        <p>Пример карточки товара для проверки отображения каталога.</p>
+        <span class="product-price">100,00 руб.</span>
+    </article>
+    <article class="content-card product-card">
+        <div class="product-icon" aria-hidden="true">◇</div>
+        <div class="eyebrow">Демонстрационный товар</div>
+        <h2>Товар 2</h2>
+        <p>Пример второй карточки каталога.</p>
+        <span class="product-price">250,00 руб.</span>
+    </article>
+    <article class="content-card product-card">
+        <div class="product-icon" aria-hidden="true">◈</div>
+        <div class="eyebrow">Демонстрационный товар</div>
+        <h2>Товар 3</h2>
+        <p>Пример третьей карточки каталога.</p>
+        <span class="product-price">75,00 руб.</span>
+    </article>
+</section>
+
+<div class="page-actions">
+    <a class="action-link primary-link" asp-area="" asp-controller="Cart" asp-action="Index">Перейти в корзину</a>
+    <a class="action-link secondary-link" asp-area="" asp-controller="Home" asp-action="Index">На главную</a>
+</div>
