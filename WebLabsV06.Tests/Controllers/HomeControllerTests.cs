@@ -3,6 +3,7 @@ using Xunit;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Linq;
 using WebLabsV06.Controllers;
+using WebLabsV06.Models;
 
 namespace WebLabsV06.Tests.Controllers;
 
@@ -44,27 +45,28 @@ public class HomeControllerTests
         // Act
         controller.Index(selectedItem: null);
         var selectList = Assert.IsType<SelectList>(controller.ViewData["Lst"]);
-        var items = selectList.Items.Cast<SelectListItem>().ToArray();
+        var items = selectList.Items.Cast<ListDemo>().ToArray();
 
-        // Assert: SelectList exposes rendered SelectListItem objects.
-        Assert.Equal("ListItemValue", selectList.DataValueField);
-        Assert.Equal("ListItemText", selectList.DataTextField);
+        // SelectList.Items contains the original data objects.
+        // MVC converts them to SelectListItem objects when rendering the view.
+        Assert.Equal(nameof(ListDemo.ListItemValue), selectList.DataValueField);
+        Assert.Equal(nameof(ListDemo.ListItemText), selectList.DataTextField);
         Assert.Collection(
             items,
             item =>
             {
-                Assert.Equal("1", item.Value);
-                Assert.Equal("Item 1", item.Text);
+                Assert.Equal(1, item.ListItemValue);
+                Assert.Equal("Item 1", item.ListItemText);
             },
             item =>
             {
-                Assert.Equal("2", item.Value);
-                Assert.Equal("Item 2", item.Text);
+                Assert.Equal(2, item.ListItemValue);
+                Assert.Equal("Item 2", item.ListItemText);
             },
             item =>
             {
-                Assert.Equal("3", item.Value);
-                Assert.Equal("Item 3", item.Text);
+                Assert.Equal(3, item.ListItemValue);
+                Assert.Equal("Item 3", item.ListItemText);
             });
     }
 
