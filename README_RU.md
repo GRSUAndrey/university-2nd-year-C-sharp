@@ -121,3 +121,6 @@ git log --oneline --graph --decorate --all
 git branch -a
 ```
 
+### Исправление перечисления элементов SelectList
+
+В тесте `HomeControllerTests.Index_PopulatesSelectListWithThreeExpectedItems` элементы `SelectList.Items` приводятся к `SelectListItem` через `Cast<SelectListItem>()` перед вызовом `ToArray()`. Это необходимо, поскольку свойство `Items` имеет негeneric-тип `IEnumerable`.
