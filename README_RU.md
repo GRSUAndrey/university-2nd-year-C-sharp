@@ -109,7 +109,12 @@ dotnet test .\WebLabsV06.Tests\WebLabsV06.Tests.csproj
 
 ## История Git
 
-Репозиторий включён в архив вместе с историей коммитов. Основная ветка — `main`; ветка `feature/controller-tests` содержит отдельную разработку тестов и влита в `main` merge-коммитом без перемотки истории. Посмотреть граф можно командой:
+Репозиторий включён в архив вместе с историей коммитов. Основная ветка — `main`.
+
+- `feature/controller-tests` — добавление xUnit-тестов и документации;
+- `fix/controller-tests` — исправление вызовов `HomeController.Index(int? selectedItem)`, проверка элементов `SelectList` и нормализация файла решения.
+
+Обе рабочие ветки влиты в `main` отдельными merge-коммитами без перемотки истории. Посмотреть граф можно командой:
 
 ```powershell
 git log --oneline --graph --decorate --all
