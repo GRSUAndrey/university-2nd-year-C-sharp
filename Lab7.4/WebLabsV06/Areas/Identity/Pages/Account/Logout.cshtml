@@ -1,0 +1,19 @@
+@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Выход из системы";
+}
+
+<section class="page-heading">
+    <div class="eyebrow">ASP.NET Core Identity</div>
+    <h1>Выход из системы</h1>
+</section>
+
+<section class="content-card empty-state">
+    <h2>Завершить сеанс?</h2>
+    <p>Нажмите кнопку, чтобы выйти из своей учётной записи.</p>
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <button type="submit" class="submit-button">Выйти</button>
+    </form>
+</section>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebLabsV06</title>
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Главная навигация">
+                <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">W</span>
+                    <span>WebLabsV06</span>
+                </a>
+
+                <!-- Меню сайта: компонент Menu -->
+                @await Component.InvokeAsync("Menu")
+
+                <div class="user-panel">
+                    <!-- Информация пользователя: частичное представление -->
+                    <partial name="_UserPartial" />
+                </div>
+            </nav>
+        </header>
+
+        <main class="page-main">
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer">
+            <span>WebLabsV06</span>
+            <span>ASP.NET Core MVC · Razor · View Components</span>
+        </footer>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
