@@ -1,0 +1,31 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Visual Studio / VS Code user state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vscode/.ropeproject/
+
+# Test results and coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local database files (LocalDB databases are normally stored outside the repo)
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
