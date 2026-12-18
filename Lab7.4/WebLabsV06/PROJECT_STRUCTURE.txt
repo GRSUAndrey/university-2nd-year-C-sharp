@@ -1,0 +1,19 @@
+WebLabsV06 — лабораторная работа №3 (часть 3)
+Целевая платформа: .NET 8.0
+
+Ключевые файлы по методичке:
+  Models/MenuItem.cs
+  Components/MenuViewComponent.cs
+  Views/Shared/Components/Menu/Default.cshtml
+  Views/Shared/_UserPartial.cshtml
+  Components/CartViewComponent.cs
+  Views/Shared/Components/Cart/Default.cshtml
+  Views/Shared/_Layout.cshtml
+
+Дополнительные демонстрационные страницы, чтобы переходы работали:
+  Controllers/ProductController.cs + Views/Product
+  Controllers/CartController.cs + Views/Cart
+  Areas/Admin/Pages/Index.cshtml
+  Areas/Identity/Pages/Account/Logout.cshtml
+
+Маршруты /Product и /Cart зарегистрированы явно в Program.cs.
